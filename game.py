@@ -19,19 +19,12 @@ while running:
             running = False
 
     
-    surface.fill ((124, 163, 124)) #fill surface to black
+    surface.fill ((0, 0, 0)) #fill surface to black
 
 
     #drawing grid here
     grid.draw_lines(pygame, surface)
 
-
-
     #updating window surface
     pygame.display.flip() 
 
-
-
-
-
- 

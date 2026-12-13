@@ -32,4 +32,12 @@ class  Grid:
     def draw_lines(self, pg, surface) -> None:
         for index, line in enumerate(self.line_coordinates):
             pg.draw.line(surface, (0, 50, 0), line[0], line[1]) 
+            #drawing the subgrids so the big 3x3 boxes.
+            if index == 2 or index == 5 or index == 10 or index == 13: #where box begins
+                pg.draw.line(surface, (177, 156, 180), line[0], line[1])
+            else:
+                pg.draw.line(surface, (0, 50, 0), line[0], line[1])
+            
+
+#general alogrithm used. on internet.
         
