@@ -1,5 +1,6 @@
 #grid class 
 #game logic
+from random import sample #for shuffle function 
 
 #better outside class.
 def create_line_coordinates(cell_size: int) -> list[list[tuple]]: #creates the x, y coordinates for drawing grid lines
@@ -21,11 +22,35 @@ def create_line_coordinates(cell_size: int) -> list[list[tuple]]: #creates the x
     return points
 
 
-class  Grid: 
+#General Sudoku Algorithm Logic # start from stack.
+SUB_GRID_SIZE = 3
+GRID_SIZE = SUB_GRID_SIZE * SUB_GRID_SIZE #3x3
+# pattern for a baseline valid solution
+def pattern(row_num: int, col_num: int) -> int:
+    return (SUB_GRID_SIZE * (row_num % SUB_GRID_SIZE) + row_num // SUB_GRID_SIZE + col_num) % GRID_SIZE #return whole expression.
+
+# randomize rows, columns and numbers (of valid base pattern)
+def shuffle(samp: range) -> int: 
+    return sample(samp, len(samp)) #return random sample of the range of numbers
+
+def create_grid(sub_grid: int) -> list[list]: #creates 9x9 grid filled with random numbers.
+    row_base = range(sub_grid)
+    rows = [g * sub_grid + r for g in shuffle(row_base) for r in shuffle(row_base)] #randomize rows
+    cols = [g * sub_grid + c for g in shuffle(row_base) for c in shuffle(row_base)] #randomize columns
+    nums = shuffle(range(1, sub_grid * sub_grid + 1)) #randomize numbers 1-9 
+    return [[nums[pattern(r, c)] for c in cols] for r in rows] #return the grid with random numbers 2d list.
+###end of algo from stack 
+
+
+
+
+class Grid: 
     def __init__(self):
         #creat 1 propetry
         self.cell_size = 100 #size of each cell is 100x100
         self.line_coordinates = create_line_coordinates(self.cell_size)#line coordinates
+
+        self.grid = create_grid(SUB_GRID_SIZE) #create the grid with random numbers
 
 
     #draw lines method
@@ -37,7 +62,12 @@ class  Grid:
                 pg.draw.line(surface, (177, 156, 180), line[0], line[1])
             else:
                 pg.draw.line(surface, (0, 50, 0), line[0], line[1])
-            
 
-#general alogrithm used. on internet.
-        
+    def show(self):
+        for cell in self.grid:
+            print(cell)
+            
+#testing and creting a grid object.
+if __name__ == "__main__":
+    grid = Grid()
+    grid.show()
