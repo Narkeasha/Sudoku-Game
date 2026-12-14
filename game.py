@@ -7,9 +7,11 @@ os.environ['SDL_VIDEO_WINDOW_POS'] = "%d, %d" % (400, 100) #400 to right, 100 do
 surface = pygame.display.set_mode((1200, 900)) #extra 300 width for the side FIX-size of the grid to fit
 pygame.display.set_caption("Narkeasha's Personal Sudoku")
 
+pygame.font.init()
+game_font = pygame.font.SysFont('comicsans', 50) #font for the numbers in the grid
 
 #instentiate grid object 
-grid = Grid() #creating acutal object
+grid = Grid(game_font) #creating acutal object
 running = True #create game loop
 
 while running:
@@ -23,8 +25,10 @@ while running:
 
 
     #drawing grid here
-    grid.draw_lines(pygame, surface)
+    grid.draw_all(pygame, surface)
+
 
     #updating window surface
     pygame.display.flip() 
 
+  

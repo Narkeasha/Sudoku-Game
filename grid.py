@@ -45,23 +45,46 @@ def create_grid(sub_grid: int) -> list[list]: #creates 9x9 grid filled with rand
 
 
 class Grid: 
-    def __init__(self):
+    def __init__(self, font):
         #creat 1 propetry
         self.cell_size = 100 #size of each cell is 100x100
+        self.num_x_offset = 35 #offset for the numbers in the grid
+        self.num_y_offset = 12 #offset for the numbers in the grid
         self.line_coordinates = create_line_coordinates(self.cell_size)#line coordinates
 
         self.grid = create_grid(SUB_GRID_SIZE) #create the grid with random numbers
+        self.game_font = font #font for the numbers in the grid
 
-
+#private methods to draw lines and numbers in the grid.
     #draw lines method
-    def draw_lines(self, pg, surface) -> None:
-        for index, line in enumerate(self.line_coordinates):
-            pg.draw.line(surface, (0, 50, 0), line[0], line[1]) 
+    def __draw_lines(self, pg, surface) -> None:
+        for index, point in enumerate(self.line_coordinates):
+            pg.draw.line(surface, (0, 50, 0), point[0], point[1]) 
             #drawing the subgrids so the big 3x3 boxes.
             if index == 2 or index == 5 or index == 10 or index == 13: #where box begins
-                pg.draw.line(surface, (177, 156, 180), line[0], line[1])
+                pg.draw.line(surface, (177, 156, 180), point[0], point[1])
             else:
-                pg.draw.line(surface, (0, 50, 0), line[0], line[1])
+                pg.draw.line(surface, (0, 50, 0), point[0], point[1])
+
+    def __draw_numbers(self, surface) -> None:
+        ##drawing grid number
+        for y in range(len(self.grid)):
+            for x in range(len(self.grid[y])):
+                text_surface = self.game_font.render(str(self.get_cell(x, y)), False, (108, 37, 75)) #white color
+                surface.blit(text_surface, (x * self.cell_size +  self.num_x_offset, y * self.cell_size + self.num_y_offset)) #positioning the numbers in the grid
+
+
+
+#public automatically draw lines and numbers in one method
+    def draw_all(self, pg, surface):
+        self.__draw_lines(pg, surface)
+        self.__draw_numbers(surface)
+
+    def get_cell(self, x: int, y: int) -> int:
+        return self.grid[y][x] #return the value of the cell at (x, y) 2d list 
+    
+    def set_cell(self, x: int, y: int, value: int) -> None:
+        self.grid[y][x] = value #set the value of the cell at (x, y) 2d list
 
     def show(self):
         for cell in self.grid:
@@ -71,3 +94,6 @@ class Grid:
 if __name__ == "__main__":
     grid = Grid()
     grid.show()
+
+
+##ADDING THIS NUMBERS TO THE GRID.
