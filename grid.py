@@ -41,8 +41,14 @@ def create_grid(sub_grid: int) -> list[list]: #creates 9x9 grid filled with rand
     return [[nums[pattern(r, c)] for c in cols] for r in rows] #return the grid with random numbers 2d list.
 ###end of algo from stack 
 
-
-
+#Removes the numbers from the grid.
+def remove_numbers(grid: list[list]) -> None: #sets numbers to 0.
+    num_of_cells = GRID_SIZE * GRID_SIZE #total number of cells in the grid 81
+    empties = num_of_cells * 3 // 7 #the lower the division number the harder the game. LOWEST IS 4.
+    for i in sample(range(num_of_cells), empties):
+        grid[i // GRID_SIZE][i % GRID_SIZE] = 0 #set the cell to 0.
+    
+    
 
 class Grid: 
     def __init__(self, font):
@@ -51,8 +57,9 @@ class Grid:
         self.num_x_offset = 35 #offset for the numbers in the grid
         self.num_y_offset = 12 #offset for the numbers in the grid
         self.line_coordinates = create_line_coordinates(self.cell_size)#line coordinates
-
         self.grid = create_grid(SUB_GRID_SIZE) #create the grid with random numbers
+        remove_numbers(self.grid) #remove numbers from the grid to create a playable game
+
         self.game_font = font #font for the numbers in the grid
 
 #private methods to draw lines and numbers in the grid.
@@ -70,11 +77,12 @@ class Grid:
         ##drawing grid number
         for y in range(len(self.grid)):
             for x in range(len(self.grid[y])):
-                text_surface = self.game_font.render(str(self.get_cell(x, y)), False, (108, 37, 75)) #white color
-                surface.blit(text_surface, (x * self.cell_size +  self.num_x_offset, y * self.cell_size + self.num_y_offset)) #positioning the numbers in the grid
+                if self.get_cell(x, y) != 0: #only draw numbers that are not 0
+                    text_surface = self.game_font.render(str(self.get_cell(x, y)), False, (108, 37, 75)) #white color
+                    surface.blit(text_surface, (x * self.cell_size +  self.num_x_offset, y * self.cell_size + self.num_y_offset)) #positioning the numbers in the grid
 
 
-
+##ADDING THIS NUMBERS TO THE GRID.
 #public automatically draw lines and numbers in one method
     def draw_all(self, pg, surface):
         self.__draw_lines(pg, surface)
@@ -96,4 +104,4 @@ if __name__ == "__main__":
     grid.show()
 
 
-##ADDING THIS NUMBERS TO THE GRID.
+
