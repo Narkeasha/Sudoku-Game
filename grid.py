@@ -59,8 +59,20 @@ class Grid:
         self.line_coordinates = create_line_coordinates(self.cell_size)#line coordinates
         self.grid = create_grid(SUB_GRID_SIZE) #create the grid with random numbers
         remove_numbers(self.grid) #remove numbers from the grid to create a playable game
+        self.occupied_cell_coordinates = self.pre_occupied_cells()
+        print(self.occupied_cell_coordinates)
 
         self.game_font = font #font for the numbers in the grid
+
+
+    def pre_occupied_cells(self) -> list[tuple]: #gathers the x and y for all initials o occupied cells.
+        occupied_cell_coordinates = []
+        for y in range(len(self.grid)):
+            for x in range(len(self.grid[y])):
+                if self.get_cell(x, y) != 0: #only draw numbers that are not 0
+                    occupied_cell_coordinates.append((x, y)) #append the coordinates of the cell to the list
+        return occupied_cell_coordinates #return the list of tuples
+
 
 #private methods to draw lines and numbers in the grid.
     #draw lines method
